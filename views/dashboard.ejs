@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Inventory Dashboard</title>
+</head>
+<body>
+
+<h1>Dashboard Inventory</h1>
+
+<p>
+  Login sebagai: <strong><%= user.username %></strong>
+  (<%= user.role %>)
+</p>
+
+<% if (user.role === 'manager') { %>
+  <h3>Tambah Barang</h3>
+  <form action="/items" method="POST">
+    <input type="text" name="item_name" placeholder="Nama Barang" required>
+    <input type="text" name="category" placeholder="Kategori">
+    <input type="number" name="price" placeholder="Harga">
+    <input type="number" name="stock_qty" placeholder="Stok">
+    <input type="number" name="min_stock" placeholder="Minimal Stok">
+    <input type="text" name="storage_location" placeholder="Lokasi">
+    <button type="submit">Simpan</button>
+  </form>
+<% } %>
+
+<h2>Daftar Barang</h2>
+
+<table border="1" cellpadding="5">
+  <tr>
+    <th>Nama</th>
+    <th>Kategori</th>
+    <th>Harga</th>
+    <th>Stok</th>
+    <th>Lokasi</th>
+    <th>Aksi</th>
+  </tr>
+
+  <% items.forEach(item => { %>
+    <tr>
+      <td><%= item.item_name %></td>
+      <td><%= item.category %></td>
+      <td><%= item.price %></td>
+      <td><%= item.stock_qty %></td>
+      <td><%= item.storage_location %></td>
+      <td>
+        <form action="/items/update/<%= item.id %>" method="POST" style="display:inline;">
+          <input type="number" name="stock_qty" value="<%= item.stock_qty %>" required>
+          <input type="text" name="storage_location" value="<%= item.storage_location %>" required>
+          <button type="submit">Update</button>
+        </form>
+
+        <% if (user.role === 'manager') { %>
+          <form action="/items/delete/<%= item.id %>" method="POST" style="display:inline;">
+            <button type="submit">Hapus</button>
+          </form>
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+
+</table>
+
+</body>
+</html>
